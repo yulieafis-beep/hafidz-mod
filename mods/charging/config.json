@@ -1,0 +1,5 @@
+{
+  "module": "charging",
+  "mode": "non-permanent",
+  "notes": "Draft configuration for charging status monitoring"
+}
