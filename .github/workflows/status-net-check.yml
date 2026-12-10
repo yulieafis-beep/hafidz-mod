@@ -17,4 +17,4 @@ jobs:
         run: |
           python3 -m json.tool mods/status-net/config.json > /dev/null
           python3 -m json.tool mods/charging/config.json > /dev/null
-          python3 -c "import xml.etree.ElementTree as ET; ET.parse('mods/status-net/overlay/AndroidManifest.xml'); ET.parse('mods/status-net/overlay/res/drawable/ic_4g_mobiledata_updated.xml')"
+          python3 -c "import xml.etree.ElementTree as ET; ET.parse('mods/status-net/overlay/AndroidManifest.xml'); ET.parse('mods/status-net/overlay/res/drawable/ic_4g_lte_plus_mobiledata_updated.xml')"
