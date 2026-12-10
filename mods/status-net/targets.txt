@@ -1,1 +1,1 @@
-res/drawable/ic_4g_mobiledata_updated.xml
+res/drawable/ic_4g_lte_plus_mobiledata_updated.xml
