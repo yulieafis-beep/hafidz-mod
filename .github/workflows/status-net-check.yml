@@ -12,6 +12,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Check shell syntax
-        run: sh -n mods/status-net/apply_prefs.sh mods/status-net/run_status_net.sh mods/status-net/toggle.sh
-      - name: Validate config.json
-        run: python3 -m json.tool mods/status-net/config.json > /dev/null
+        run: sh -n mods/status-net/apply_prefs.sh mods/status-net/run_status_net.sh mods/status-net/toggle.sh mods/status-net/status.sh
+      - name: Validate config.json and manifest XML
+        run: |
+          python3 -m json.tool mods/status-net/config.json > /dev/null
+          python3 -c "import xml.etree.ElementTree as ET; ET.parse('mods/status-net/overlay/AndroidManifest.xml'); ET.parse('mods/status-net/overlay/res/drawable/ic_4g_mobiledata_updated.xml')"
