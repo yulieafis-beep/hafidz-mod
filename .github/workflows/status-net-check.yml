@@ -1,4 +1,4 @@
-name: Validate Status-Net Scripts
+name: Validate Status-Net and Charging Scripts
 
 on:
   push:
@@ -12,8 +12,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Check shell syntax
-        run: sh -n mods/status-net/apply_prefs.sh mods/status-net/run_status_net.sh mods/status-net/toggle.sh mods/status-net/status.sh
-      - name: Validate config.json and manifest XML
+        run: sh -n mods/status-net/apply_prefs.sh mods/status-net/run_status_net.sh mods/status-net/toggle.sh mods/status-net/status.sh mods/status-net/reset.sh mods/charging/status.sh mods/charging/info.sh mods/charging/summary.sh
+      - name: Validate config JSON and manifest XML
         run: |
           python3 -m json.tool mods/status-net/config.json > /dev/null
+          python3 -m json.tool mods/charging/config.json > /dev/null
           python3 -c "import xml.etree.ElementTree as ET; ET.parse('mods/status-net/overlay/AndroidManifest.xml'); ET.parse('mods/status-net/overlay/res/drawable/ic_4g_mobiledata_updated.xml')"
