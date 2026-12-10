@@ -9,6 +9,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -43,3 +45,13 @@ jobs:
             keytool -genkeypair -v -keystore /tmp/overlay_build/debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US" >/dev/null
           fi
           "$BT/apksigner" sign --ks /tmp/overlay_build/debug.keystore --ks-key-alias androiddebugkey --ks-pass pass:android --key-pass pass:android --out build/statusnet-overlay-signed.apk /tmp/overlay_build/aligned.apk
+
+      - name: Commit and push built overlay APK
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add build/statusnet-overlay-signed.apk
+          if ! git diff --cached --quiet; then
+            git commit -m "ci: update statusnet-overlay-signed.apk [skip ci]"
+            git push
+          fi
