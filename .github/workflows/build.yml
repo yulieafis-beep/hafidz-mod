@@ -39,7 +39,7 @@ jobs:
           PLAT="$SDK_ROOT/platforms/android-34/android.jar"
           mkdir -p /tmp/overlay_build/out
           "$BT/aapt2" compile --dir mods/status-net/overlay/res -o /tmp/overlay_build/compiled.zip
-          "$BT/aapt2" link -o /tmp/overlay_build/unsigned.apk -I "$PLAT" --manifest mods/status-net/overlay/AndroidManifest.xml -R /tmp/overlay_build/compiled.zip --auto-add-overlay
+          "$BT/aapt2" link -o /tmp/overlay_build/unsigned.apk -I "$PLAT" --manifest mods/status-net/overlay/AndroidManifest.xml -R /tmp/overlay_build/compiled.zip --min-sdk-version 24 --target-sdk-version 34 --auto-add-overlay
           "$BT/zipalign" -p -f 4 /tmp/overlay_build/unsigned.apk /tmp/overlay_build/aligned.apk
           if [ ! -f /tmp/overlay_build/debug.keystore ]; then
             keytool -genkeypair -v -keystore /tmp/overlay_build/debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US" >/dev/null
