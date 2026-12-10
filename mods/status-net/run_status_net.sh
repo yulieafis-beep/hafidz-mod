@@ -13,7 +13,7 @@ fi
 . "$STATE_FILE"
 
 if [ "$MOD_ENABLED" = "on" ]; then
-  su -c "settings put system network_traffic_enabled 1; settings put system network_traffic_mode 3; cmd overlay enable id.amangali.statusnet.overlay"
+  su -c "settings put system network_traffic_enabled 1; settings put system network_traffic_mode 1; settings put system network_traffic_show_units 1; settings put system network_traffic_position 1; settings put system network_traffic_autohide 0; settings put system network_traffic_hidearrow 0; cmd overlay enable id.amangali.statusnet.overlay"
   echo "[ACTIVE] Overlay: ON | 4G/LTE Text: $CUSTOM_4G_TEXT | Netspeed Pos: $NETSPEED_POS"
 else
   su -c "settings delete system network_traffic_enabled; settings put system network_traffic_mode 0; cmd overlay disable id.amangali.statusnet.overlay"
