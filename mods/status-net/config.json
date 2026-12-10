@@ -1,0 +1,11 @@
+{
+  "toggle_mode": "non_permanent",
+  "override_4g_lte_text": {
+    "enabled": false,
+    "custom_text": "5G+"
+  },
+  "netspeed_position": {
+    "enabled": false,
+    "position": "right"
+  }
+}
