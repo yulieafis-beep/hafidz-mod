@@ -1,10 +1,10 @@
 name: Build SystemUI Charging Mod
 
 on:
-  workflow_dispatch:
   push:
-    branches:
-      - main
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
 
 jobs:
   build:
@@ -13,5 +13,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Check workspace
-        run: ls -la mods/charging
+      - name: Verify charging scripts exist
+        run: |
+          test -f mods/charging/status.sh
+          test -f mods/charging/info.sh
+          test -f mods/charging/summary.sh
+          ls -la mods/charging
+
+      - name: Smoke test charging summary script on runner
+        run: |
+          sh mods/charging/summary.sh || true
