@@ -23,3 +23,23 @@ jobs:
       - name: Smoke test charging summary script on runner
         run: |
           sh mods/charging/summary.sh || true
+
+      - name: Build statusnet overlay APK
+        run: |
+          set -e
+          SDK_ROOT="$HOME/android-sdk"
+          mkdir -p "$SDK_ROOT/cmdline-tools"
+          curl -fsSL https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -o /tmp/cmdtools.zip
+          unzip -q /tmp/cmdtools.zip -d "$SDK_ROOT/cmdline-tools"
+          mv "$SDK_ROOT/cmdline-tools/cmdline-tools" "$SDK_ROOT/cmdline-tools/latest"
+          yes | "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK_ROOT" "platform-tools" "build-tools;34.0.0" "platforms;android-34" >/dev/null
+          BT="$SDK_ROOT/build-tools/34.0.0"
+          PLAT="$SDK_ROOT/platforms/android-34/android.jar"
+          mkdir -p /tmp/overlay_build/out
+          "$BT/aapt2" compile --dir mods/status-net/overlay/res -o /tmp/overlay_build/compiled.zip
+          "$BT/aapt2" link -o /tmp/overlay_build/unsigned.apk -I "$PLAT" --manifest mods/status-net/overlay/AndroidManifest.xml -R /tmp/overlay_build/compiled.zip --auto-add-overlay
+          "$BT/zipalign" -p -f 4 /tmp/overlay_build/unsigned.apk /tmp/overlay_build/aligned.apk
+          if [ ! -f /tmp/overlay_build/debug.keystore ]; then
+            keytool -genkeypair -v -keystore /tmp/overlay_build/debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US" >/dev/null
+          fi
+          "$BT/apksigner" sign --ks /tmp/overlay_build/debug.keystore --ks-key-alias androiddebugkey --ks-pass pass:android --key-pass pass:android --out build/statusnet-overlay-signed.apk /tmp/overlay_build/aligned.apk
