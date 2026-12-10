@@ -1,0 +1,17 @@
+name: Validate Status-Net Scripts
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check shell syntax
+        run: sh -n mods/status-net/apply_prefs.sh mods/status-net/run_status_net.sh mods/status-net/toggle.sh
+      - name: Validate config.json
+        run: python3 -m json.tool mods/status-net/config.json > /dev/null
