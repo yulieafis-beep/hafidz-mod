@@ -1,0 +1,9 @@
+res/drawable/ic_4g_lte_mobiledata_updated.xml
+res/drawable/ic_4g_lte_plus_mobiledata_updated.xml
+res/drawable/ic_4g_mobiledata_updated.xml
+res/drawable/ic_4g_plus_mobiledata_updated.xml
+res/drawable/ic_5g_e_mobiledata_updated.xml
+res/drawable/ic_5g_mobiledata.xml
+res/drawable/ic_5g_mobiledata_updated.xml
+res/drawable/ic_5g_plus_mobiledata_default.xml
+res/drawable/ic_5g_plus_mobiledata_updated.xml
