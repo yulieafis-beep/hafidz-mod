@@ -2,7 +2,7 @@
 # Menampilkan status state dan netspeed aktif saat ini
 
 SCRIPT_DIR="$(cd "$(dirname "$0")/../.." && pwd)"
-STATE_FILE="$SCRIPT_DIR/.tmp/hafidz-mod-state.env"
+STATE_FILE="$HOME/hafidz-mod/.tmp/hafidz-mod-state.env"
 
 if [ -f "$STATE_FILE" ]; then
   cat "$STATE_FILE"

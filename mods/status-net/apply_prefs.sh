@@ -1,6 +1,6 @@
 #!/system/bin/sh
 SCRIPT_DIR="$(cd "$(dirname "$0")/../.." && pwd)"
-STATE_FILE="$SCRIPT_DIR/.tmp/hafidz-mod-state.env"
+STATE_FILE="$HOME/hafidz-mod/.tmp/hafidz-mod-state.env"
 mkdir -p "$(dirname "$STATE_FILE")"
 
 MODE="${1:-off}"

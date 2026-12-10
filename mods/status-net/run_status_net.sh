@@ -1,15 +1,16 @@
 #!/system/bin/sh
 # Menerapkan state non-permanen ke settings & overlay status-net
 
-SCRIPT_DIR="$(cd "$(dirname "$0")/../.." && pwd)"
-STATE_FILE="$SCRIPT_DIR/.tmp/hafidz-mod-state.env"
+REPO_DIR="$HOME/hafidz-mod"
+STATE_FILE="$REPO_DIR/.tmp/hafidz-mod-state.env"
+mkdir -p "$REPO_DIR/.tmp"
 
-  . "$STATE_FILE"
-  echo "State belum ada. Jalankan apply_prefs.sh terlebih dahulu."
+if [ ! -f "$STATE_FILE" ]; then
+  echo "State belum ada di $STATE_FILE. Jalankan apply_prefs.sh terlebih dahulu."
   exit 1
 fi
 
-  . "$STATE_FILE"
+. "$STATE_FILE"
 
 if [ "$MOD_ENABLED" = "on" ]; then
   su -c "settings put system network_traffic_enabled 1; settings put system network_traffic_mode 3; cmd overlay enable id.amangali.statusnet.overlay"
