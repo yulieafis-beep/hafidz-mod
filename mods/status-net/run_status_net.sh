@@ -13,8 +13,8 @@ fi
 
 if [ "$MOD_ENABLED" = "on" ]; then
   su -c "settings put system network_traffic_enabled 1; settings put system network_traffic_mode 0"
-  echo "[ACTIVE] Netspeed ON | Custom 4G/LTE Text (pending SystemUI/overlay): $CUSTOM_4G_TEXT | Netspeed Pos (pending UI hook): $NETSPEED_POS"
+  echo "[ACTIVE] Netspeed: ON | 4G/LTE Text (target mod/overlay): $CUSTOM_4G_TEXT | Netspeed Pos (target mod/overlay): $NETSPEED_POS"
 else
   su -c "settings delete system network_traffic_enabled; settings put system network_traffic_mode 0"
-  echo "[RESET/OFF] Pengaturan netspeed dikembalikan ke default Infinity ROM."
+  echo "[RESET/OFF] Netspeed dikembalikan ke default Infinity ROM."
 fi
